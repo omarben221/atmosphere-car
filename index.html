@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSPHÈRE CAR - Location de Voitures</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfdfd;
+      color: #222;
+    }
+    
+    /* Header principal */
+    header {
+      background: transparent;
+      padding: 15px 0; /* padding réduit */
+      display: flex;
+      justify-content: center;
+      box-shadow: none;
+    }
+    
+    /* Container interne du header */
+    .header-container {
+      display: flex;
+      align-items: center;           /* centre verticalement tous les éléments */
+      justify-content: space-between; /* espace entre logo / texte / téléphone */
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 10px; /* supprime le blanc sur les côtés */
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .header-logo {
+      width: 130px; /* logo plus grand */
+      height: auto;
+    }
+    
+    .header-text {
+      text-align: center;
+      flex: 1;
+      margin: 0 10px;
+    }
+    
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8em;
+      margin: 0;
+      color: #d4af37;
+      letter-spacing: 3px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+    }
+    
+    .header-text p {
+      margin-top: 5px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 1.1em;
+    }
+    
+    .header-phone span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* space between icon and text */
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2em;
+  color: #fff;
+  background: rgba(212,175,55,0.8);
+  padding: 12px 22px;
+  border-radius: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+    
+    /* Hero */
+    .hero {
+      width: 100%;
+      height: 100vh;
+      background: url('page G.png') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.6);
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      text-align: center;
+      background: rgba(34,34,34,0.6);
+      padding: 15px 20px;
+      border-radius: 12px;
+    }
+    
+    /* Mobile */
+    @media (max-width: 900px) {
+      .hero {
+        height: auto;
+        min-height: 35vh;
+        background-size: cover; /* cover pour éviter le blanc */
+        background-position: center top;
+      }
+      .hero h2 {
+        font-size: 1.5em;
+        padding: 10px 15px;
+      }
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 5px; /* moins de blanc sur les côtés */
+      }
+      .header-text {
+        margin: 10px 0;
+      }
+      .header-phone {
+        margin-top: 10px;
+      }
+      .header-logo {
+        width: 120px; /* ajuste la taille du logo sur mobile */
+      }
+    }
+    
+    /* Content / Cars */
+    .content {
+      padding: 60px 20px;
+    }
+    
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .car-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      transition: transform 0.5s, box-shadow 0.5s;
+      position: relative;
+      padding-bottom: 50px;
+    }
+    
+    .car-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    
+    .car-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .car-card img:hover {
+      transform: scale(1.05);
+    }
+    
+    .car-card h3 {
+      margin: 15px 15px 5px;
+      color: #d4af37;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4em;
+    }
+    
+    .car-card p, .car-card ul {
+      color: #555;
+      margin: 0 15px 15px;
+      line-height: 1.5em;
+    }
+    
+    .car-card ul {
+      padding-left: 20px;
+    }
+    
+    .whatsapp-card {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: #d4af37;
+      color: #fff;
+      border-radius: 50%;
+      padding: 12px;
+      font-size: 22px;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s, background 0.3s;
+    }
+    
+    .whatsapp-card:hover {
+      transform: scale(1.2);
+      background: #bfa32f;
+    }
+    
+    /* Footer */
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+      font-weight: 600;
+    }
+    
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #d4af37;
+      color: #fff;
+      border-radius: 50%;
+      padding: 18px;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      transition: transform 0.3s, background 0.3s;
+      z-index: 999;
+    }
+    
+    .whatsapp-float:hover {
+      transform: scale(1.15);
+      background: #bfa32f;
+    }
+    </style>
+    
+    
+    
+
+  <link rel="icon" href="logo.png" type="image/png">
+
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo-wrapper">
+        <img src="logo.png" alt="Logo Atmosphere Car" class="header-logo">
+      </div>
+      <div class="header-text">
+        <h1>ATMOSPHÈRE CAR</h1>
+      </div>
+      <div class="header-phone">
+        <span>
+          <i class="fas fa-phone"></i> +212 666 738 938
+        </span>
+      </div>
+      
+    </div>
+
+  </header>
+
+  <section class="hero">
+  </section>
+
+  <section class="content">
+    <div class="cars">
+
+      <!-- 1. Dacia Logan -->
+      <div class="car-card">
+        <img src="3.png" alt="Dacia Logan">
+        <h3>Dacia Logan</h3>
+        <ul>
+          <li>Boîte manuelle / automatique (selon disponibilité)</li>
+          <li>Diesel très économique</li>
+          <li>Climatisation performante</li>
+          <li>5 places confortables</li>
+          <li>Coffre spacieux idéal pour les familles et les bagages</li>
+          <li>Conduite simple et fiable pour la ville comme pour les longs trajets</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- 2. Renault Clio Automatique -->
+      <div class="car-card">
+        <img src="2.png" alt="Renault Clio">
+        <h3>Renault Clio 5 Automatique</h3>
+        <ul>
+          <li>Boîte automatique moderne</li>
+          <li>Essence économique (faible consommation)</li>
+          <li>Climatisation et confort optimal</li>
+          <li>5 places spacieuses</li>
+          <li>Écran multimédia + Bluetooth</li>
+          <li>Idéale pour la ville et les longs trajets</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- 3. Renault Clio Diesel -->
+      <div class="car-card">
+        <img src="2.png" alt="Renault Clio Diesel">
+        <h3>Renault Clio Diesel</h3>
+        <ul>
+          <li>Boîte manuelle</li>
+          <li>Diesel économique</li>
+          <li>Climatisation et confort optimal</li>
+          <li>5 places spacieuses</li>
+          <li>Écran multimédia + Bluetooth</li>
+          <li>Idéale pour la ville et les longs trajets</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- 4. Dacia Sandero -->
+      <div class="car-card">
+        <img src="4.png" alt="Dacia Sandero">
+        <h3>Dacia Sandero</h3>
+        <ul>
+          <li>Transmission : Boîte manuelle ou automatique (selon disponibilité)</li>
+          <li>Motorisation : Essence ou diesel, fiable et économique</li>
+          <li>Confort : 5 places confortables avec habitacle spacieux</li>
+          <li>Climatisation : Efficace pour un trajet agréable en toute saison</li>
+          <li>Praticité : Coffre généreux, idéal pour la vie quotidienne et les voyages</li>
+          <li>Technologie : Systèmes multimédia modernes (selon version)</li>
+          <li>Polyvalence : Facile à conduire, parfaite pour la ville comme pour les longs trajets</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- 5. Hyundai Tucson -->
+      <div class="car-card">
+        <img src="5.png" alt="Hyundai Tucson">
+        <h3>Hyundai Tucson</h3>
+        <ul>
+          <li>Transmission : Boîte manuelle ou automatique (selon disponibilité)</li>
+          <li>Motorisation : Diesel/essence, économique et performante</li>
+          <li>Confort : 5 places spacieuses et sièges ergonomiques</li>
+          <li>Climatisation : Automatique et efficace pour un confort optimal</li>
+          <li>Praticité : Coffre généreux, idéal pour les voyages et les familles</li>
+          <li>Technologie : Systèmes d’aide à la conduite et connectivité moderne</li>
+          <li>Polyvalence : Conduite souple et fiable, parfaite pour la ville comme pour les longs trajets</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- 6. Dacia Duster Essence -->
+      <div class="car-card">
+        <img src="1.png" alt="Dacia Duster Essence">
+        <h3>Dacia Duster Essence</h3>
+        <ul>
+          <li>Boîte automatique</li>
+          <li>Essence économique</li>
+          <li>Climatisation</li>
+          <li>5 places confortables</li>
+          <li>Grand coffre pour vos bagages</li>
+          <li>Idéal pour les routes de ville et de montagne</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- 7. Dacia Duster Diesel -->
+      <div class="car-card">
+        <img src="1.png" alt="Dacia Duster Diesel">
+        <h3>Dacia Duster Diesel</h3>
+        <ul>
+          <li>Boîte automatique</li>
+          <li>Diesel économique</li>
+          <li>Climatisation</li>
+          <li>5 places confortables</li>
+          <li>Grand coffre pour vos bagages</li>
+          <li>Idéal pour les routes de ville et de montagne</li>
+        </ul>
+        <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-card"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Atmosphère Car - Tous droits réservés.</p>
+  </footer>
+
+  <a href="https://wa.me/212666738938" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
