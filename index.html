@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATMOSPHÈRE CAR - Location de Voitures</title>
+  <meta name="format-detection" content="telephone=no">
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -77,19 +78,31 @@
       font-size: 1.1em;
     }
     
-    .header-phone span {
+    .header-phone {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px; /* space between icon and text */
+  background: rgba(212, 175, 55, 0.9); /* gold background */
+  padding: 12px 22px;
+  border-radius: 25px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 600;
   font-size: 1.2em;
   color: #fff;
-  background: rgba(212,175,55,0.8);
-  padding: 12px 22px;
-  border-radius: 25px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  pointer-events: none; /* disable clicking */
+}
+
+.header-phone i {
+  margin-right: 10px; /* spacing between icon and number */
+  font-size: 1.2em;
+  color: #fff;
+}
+
+.header-phone span {
+  margin: 0;
+  padding: 0;
+  background: none; /* remove extra circle background */
 }
 
     
@@ -266,10 +279,10 @@
         <h1>ATMOSPHÈRE CAR</h1>
       </div>
       <div class="header-phone">
-        <span>
-          <i class="fas fa-phone"></i> +212 666 738 938
-        </span>
+        <i class="fas fa-phone"></i>
+        <span>+212 666 738 938</span>
       </div>
+      
       
     </div>
 
@@ -401,3 +414,4 @@
 
 </body>
 </html>
+
